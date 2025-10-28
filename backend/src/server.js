@@ -23,11 +23,11 @@ app.use('/api/notes', notesRoutes);
 
 // ✅ Express 5 compatible frontend serving
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../../frontend/dist')));
+  app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
   // ✅ FIX: use app.use instead of app.get('*')
-  app.use((req, res) => {
-    res.sendFile(path.join(__dirname, '../../frontend',"dist", 'index.html'));
+  app.use("",(req,res) => {
+    res.sendFile(path.join(__dirname, '../frontend',"dist", 'index.html'));
   });
 }
 
