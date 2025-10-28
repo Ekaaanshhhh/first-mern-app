@@ -26,13 +26,13 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
   // ✅ FIX: use app.use instead of app.get('*')
-  app.use("",(req,res) => {
+  app.get("",(req,res) => {
     res.sendFile(path.join(__dirname, '../frontend',"dist", 'index.html'));
   });
 }
 
 connectDB().then(() => {
   app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT}`);
+    console.log(`🚀 Server running on port http://localhost:${PORT}`);
   });
 });
