@@ -4,6 +4,7 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 import NoteCard from "../components/NoteCard.jsx"
 import NoNotes from '../components/NoNotes.jsx';
+import api from "../lib/axios.js" 
 
 const HomePage = () => {
   const [notes, setNotes] = React.useState([]);
@@ -12,7 +13,7 @@ const HomePage = () => {
   useEffect(()=>{
     const getNotes = async()=>{
       try {
-        const response = await axios.get('http://localhost:8000/api/notes');
+        const response = await api.get(`/notes`);
         if(!response)return;
         const data = response.data;
         console.log(data);

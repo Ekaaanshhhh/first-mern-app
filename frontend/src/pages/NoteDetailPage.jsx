@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { LoaderIcon, ArrowLeftIcon, Trash2Icon } from 'lucide-react';
+import api from '../lib/axios.js';
 
 const NoteDetailPage = () => {
   const [loading, setLoading] = useState(false);
@@ -15,7 +16,7 @@ const NoteDetailPage = () => {
     const fetchNote = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`http://localhost:8000/api/notes/${id}`);
+        const res = await api.get(`/notes/${id}`);
         setNote(res.data);
         console.log(res.data);
       } catch (error) {
@@ -31,7 +32,7 @@ const NoteDetailPage = () => {
   // Delete Note
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:8000/api/notes/${id}`);
+      await api.delete(`/notes/${id}`);
       toast.success('Note deleted successfully');
       navigate('/');
     } catch (error) {

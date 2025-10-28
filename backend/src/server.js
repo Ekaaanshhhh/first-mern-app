@@ -1,25 +1,38 @@
 import express from 'express';
 import notesRoutes from './routes/notesRoutes.js';
-import dotenv from 'dotenv'
+import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 import cors from 'cors';
+import path from 'path';
 
 dotenv.config();
 const app = express();
 
-app.use(cors({
+const __dirname = path.resolve();
+
+if (process.env.NODE_ENV !== 'production') {
+  app.use(cors({
     origin: "http://localhost:5173"
-}))
+  }));
+}
 
-
-
-const PORT=process.env.PORT;
+const PORT = process.env.PORT;
 
 app.use(express.json());
-app.use('/api/notes',notesRoutes);
+app.use('/api/notes', notesRoutes);
 
-connectDB().then(()=>{
-    app.listen(PORT,()=>{
-        console.log(`Server is running on port ${PORT}`);
-    });
+// ✅ Express 5 compatible frontend serving
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../../frontend/dist')));
+
+  // ✅ FIX: use app.use instead of app.get('*')
+  app.use((req, res) => {
+    res.sendFile(path.join(__dirname, '../../frontend',"dist", 'index.html'));
+  });
+}
+
+connectDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on port ${PORT}`);
+  });
 });

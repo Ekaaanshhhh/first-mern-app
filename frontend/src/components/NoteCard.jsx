@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios';
 import { formatDate } from '../utils/date';
+import api from '../lib/axios.js';
 
 const NoteCard = ({note,setNotes}) => {
   const navigate = useNavigate();
@@ -11,7 +12,7 @@ const NoteCard = ({note,setNotes}) => {
     e.preventDefault();
     if(!window.confirm("Are you sure you want to delete this note?"))return;
     try {
-      await axios.delete(`http://localhost:8000/api/notes/${id}`);
+      await api.delete(`/notes/${id}`);
       toast.success("Note deleted successfully");
       setNotes((prevNotes)=>prevNotes.filter((notes)=>notes._id!==id));
     } catch (error) {

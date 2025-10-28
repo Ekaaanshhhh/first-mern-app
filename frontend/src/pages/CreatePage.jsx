@@ -2,7 +2,8 @@ import { ArrowLeftIcon } from 'lucide-react';
 import React from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
-import axios from 'axios';
+import axios from "axios"
+import api from '../lib/axios.js';
 
 const CreatePage = () => {
   const [title, setTitle] = React.useState('');
@@ -19,7 +20,7 @@ const CreatePage = () => {
       }
       setisLoading(true);
       try {
-        await axios.post("http://localhost:8000/api/notes",{title,content});
+        await api.post(`/notes`,{title,content});
         toast.success("Created successfully");
         navigate("/")
       } catch (error) {
